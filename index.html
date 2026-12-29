@@ -153,6 +153,12 @@
   .block h3{margin:0 0 5px;font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.4px;}
   .block p{margin:0;font-size:14.2px;line-height:1.68;color:var(--ink);}
 
+  .case{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(223,188,120,.16);}
+  .case.hit{border-color:var(--gold);background:var(--gold-soft);}
+  .case b{display:block;font-size:13.5px;margin-bottom:3px;}
+  .case em{font-style:normal;font-size:11px;color:var(--good);margin-left:6px;}
+  .case p{font-size:13.5px;}
+
   .one-line{
     margin-top:15px;padding:13px 14px;border-radius:14px;
     border:1px solid var(--gold-line);
@@ -239,6 +245,14 @@
           <h3>전통 상징</h3>
           <p id="resTrad">-</p>
         </div>
+        <div class="block" id="casesBlock">
+          <h3>상황별 풀이</h3>
+          <div id="resCases"></div>
+        </div>
+        <div class="block" id="othersBlock">
+          <h3>함께 보인 상징</h3>
+          <p id="resOthers">-</p>
+        </div>
         <div class="block">
           <h3>요즘 내 마음으로 읽으면</h3>
           <p id="resCtx">-</p>
@@ -270,110 +284,15 @@
 
 <div class="toast" id="toast">복사했어요!</div>
 
+<script src="dreams.js"></script>
 <script>
 (function(){
-  // 한두 글자 낱말은 단어 첫머리에서만, 조사까지 맞을 때 인정 (지금·건강·선물 오탐 방지)
-  var END = "(?![가-힣])";
-  function word(w, tail){ return {label:w, re:new RegExp("(?:^|[^가-힣])" + w + tail)}; }
-
-  var DB = [
-    {
-      id:"late", roman:"I", icon:"⌛",
-      keys:["지각","늦","놓치","놓쳤","체크아웃","두고","떠났","떠나","버려","혼자","버스","기차","비행기"],
-      title:"시간에 늦어 혼자 남는 꿈",
-      badge:"심리·전환", caution:true,
-      trad:"출발이나 마감 시간을 놓쳐 혼자 남는 꿈은 실제로 버려진다는 예언이 아니라, 책임감이 큰 일을 앞두고 긴장이 최고조에 올랐을 때 나타나는 신호로 봅니다.",
-      one:{
-        busy:"지금 놓치면 안 되는 마감이 머릿속에 너무 많아요. 오늘은 한 가지만 먼저 끝내도 충분해요.",
-        people:"주변 속도에 맞추려 애쓰고 있어요. 잠깐 늦어도 정말 나를 두고 가는 사람은 없어요.",
-        change:"바꾸고 싶은 방향은 보이는데 출발 타이밍을 재고 있는 시기예요."
-      }
-    },
-    {
-      id:"tooth", roman:"II", icon:"🦷",
-      keys:["이빨","치아","앞니","어금니","송곳니","사랑니",word("이","(?:가| )? ?(?=빠[지졌져진질])")],
-      title:"이빨이 흔들리거나 빠지는 꿈",
-      badge:"변화 신호", caution:true,
-      trad:"전통적으로는 주변 환경의 변화나 오래된 걱정·책임에서 벗어나는 상징으로 읽습니다. 무조건 흉몽으로 단정할 필요는 없습니다.",
-      one:{
-        busy:"계속 신경 쓰이던 일 하나를 정리하고 새 판으로 넘어갈 타이밍이에요.",
-        people:"관계에서 솔직하게 말하지 못하고 꾹 참았던 피로가 꿈으로 나온 거예요.",
-        change:"익숙한 습관이나 역할을 내려놓기 전, 마음이 먼저 반응한 거예요."
-      }
-    },
-    {
-      id:"pig", roman:"III", icon:"🐖",
-      keys:["돼지",word("돈","(?:이|을|은|도|에|뭉치|다발|벼락)?"+END),"복권","황금",word("금","(?:이|을|은|도)?"+END),"금덩","금반지","금목걸이","금괴"],
-      title:"돼지·재물 꿈",
-      badge:"길몽", caution:false,
-      trad:"예로부터 돼지는 재물과 풍요의 대표 상징입니다. 품에 안기거나 집 안으로 들어오면 기대하지 않던 기회나 성과가 따르는 꿈으로 봅니다.",
-      one:{
-        busy:"지금 공들이고 있는 일의 결실이 가까워졌어요. 작은 기회도 지나치지 마세요.",
-        people:"도움을 주는 귀인이나 반가운 제안이 주변 사람 쪽에서 들어올 수 있어요.",
-        change:"새로 시도하려는 쪽에 에너지가 잘 붙는 흐름이에요. 작게라도 먼저 시작해 보세요."
-      }
-    },
-    {
-      id:"water", roman:"IV", icon:"🌊",
-      keys:[word("물","(?:이|을|에|은|도|로|의|과|만|속|가|에서|속에|속에서|속으로|처럼|난리|바다)?"+END),"바닷","바다",word("강","(?:이|을|에|은|가|물|변|에서|물에|물이|물을)?"+END),"강물","빗물","빗속","홍수",word("비","(?:가|를|에|는|도|바람)?"+END),"폭우","소나기","장맛비","흙탕물","수영","파도","폭포"],
-      title:"물·바다·홍수 꿈",
-      badge:"감정·재물", caution:false,
-      trad:"맑고 잔잔한 물은 순조로운 흐름과 재물운을, 넘치거나 거센 물은 감정이 크게 출렁이는 시기를 뜻합니다.",
-      one:{
-        busy:"머릿속에 쌓인 정보와 감정을 한 번 비워 내야 다음 집중력이 살아나요.",
-        people:"상대방 말에 마음이 크게 흔들렸던 일이 정리되는 과정이에요.",
-        change:"흐름이 이미 바뀌고 있어요. 억지로 버티기보다 물결 타듯 유연하게 움직여 보세요."
-      }
-    },
-    {
-      id:"chase", roman:"V", icon:"🕯️",
-      keys:["쫓기","도망","달아","괴물","귀신","범인",word("칼","(?:이|을|로|에|은|도|날|을 든)?"+END),"누군가"],
-      title:"누군가에게 쫓기는 꿈",
-      badge:"압박 해소", caution:true,
-      trad:"쫓기는 꿈은 피하고 싶은 문제나 미뤄 둔 결정이 마음 한편에 남아 있음을 비춥니다. 끝내 잡히지 않거나 숨었다면 곧 긴장이 풀린다고 봅니다.",
-      one:{
-        busy:"미뤄 둔 '작고 귀찮은 일' 하나가 계속 마음을 쫓고 있어요. 10분만 투자해 털어 보세요.",
-        people:"부담스러운 부탁이나 눈치 보는 상황이 쌓여 있어요. 한 번은 선을 그어도 괜찮아요.",
-        change:"결정하지 못한 상태로 오래 끌던 일에 이제 답을 낼 때가 왔어요."
-      }
-    },
-    {
-      id:"ancestor", roman:"VI", icon:"✨",
-      keys:["돌아가신","할머니","할아버지","엄마","아빠","조상",word("고인","(?:이|을|께서|의)?"+END)],
-      title:"돌아가신 분이 나오는 꿈",
-      badge:"안부·길몽", caution:false,
-      trad:"표정이 밝고 편안했다면 든든한 응원과 좋은 소식을 뜻하는 길몽으로 봅니다. 무언가를 건네받았다면 뜻밖의 도움이 따르는 상징입니다.",
-      one:{
-        busy:"혼자 애쓰고 있지만 잘 가고 있다는 마음속 위로가 먼저 찾아온 거예요.",
-        people:"오래된 인연이나 가족에게 안부 한 줄 건네기 딱 좋은 날이에요.",
-        change:"흔들릴 때마다 기준을 잡아 주는 내 안의 단단한 기억이 작동한 거예요."
-      }
-    },
-    {
-      id:"fall", roman:"VII", icon:"🪽",
-      keys:["떨어지","추락","절벽","높은","하늘","날아","비행"],
-      title:"떨어지거나 하늘을 나는 꿈",
-      badge:"컨디션·도약", caution:false,
-      trad:"높은 곳에서 떨어지는 꿈은 긴장이 풀릴 때 자주 꾸고, 하늘을 자유롭게 나는 꿈은 자신감과 성취욕이 오르는 길몽으로 봅니다.",
-      one:{
-        busy:"몸의 피로가 꽤 쌓였어요. 오늘은 할 일 목록을 반으로 줄여 보세요.",
-        people:"남의 시선에서 벗어나 내 방식대로 가고 싶은 마음이 커진 시기예요.",
-        change:"막혀 있던 시야가 넓어지는 중이에요. 과감한 아이디어 하나를 적어 두세요."
-      }
-    },
-    {
-      id:"exam", roman:"VIII", icon:"📜",
-      keys:["시험","학교","공부","발표","면접","학생회","회사","출근"],
-      title:"시험·학교·발표 꿈",
-      badge:"평가 압박", caution:true,
-      trad:"시험이나 발표가 나오는 꿈은 스스로에게 높은 기준을 적용하며 결과를 신경 쓰고 있다는 신호입니다.",
-      one:{
-        busy:"완벽하게 끝내려는 욕심 때문에 피로가 커졌어요. 오늘은 80점짜리로도 통과예요.",
-        people:"잘 해내고 싶은 마음, 인정받고 싶은 마음이 그대로 반영된 꿈이에요.",
-        change:"지금 준비하는 일들이 조만간 실제 결과로 확인되는 구간에 들어섰어요."
-      }
-    }
-  ];
+  var DB = window.DREAMS || [];
+  DB.forEach(function(e){
+    e.keys = e.keys.map(function(k){
+      return k.charAt(0) === "/" ? {re:new RegExp(k.slice(1,-1)), label:""} : k;
+    });
+  });
 
   var MOOD_ONE_FALLBACK = {
     money:"돈에 대한 걱정은 숫자를 다 해결해야 끝나는 게 아니에요. 오늘은 통장 대신 내 마음의 숨을 먼저 고르세요.",
@@ -442,15 +361,19 @@
     });
   }
   function matchDream(text){
-    var best = null, bestScore = 0, hits = [];
+    var found = [];
     DB.forEach(function(entry){
-      var s = 0, h = [];
+      var h = [];
       entry.keys.forEach(function(k){
-        var label = k.label || k;
-        if (h.indexOf(label) < 0 && (k.re ? k.re.test(text) : text.indexOf(k) >= 0)){ s++; h.push(label); }
+        var label = "";
+        if (k.re){ var m = k.re.exec(text); if (m) label = m[0].replace(/^[^가-힣]/, "").trim(); }
+        else if (text.indexOf(k) >= 0) label = k;
+        if (label && h.indexOf(label) < 0) h.push(label);
       });
-      if (s > bestScore){ bestScore = s; best = entry; hits = h; }
+      if (h.length) found.push({entry:entry, hits:h, score:h.length * 2 + (entry.generic ? 0 : 3)});
     });
+    found.sort(function(a,b){ return b.score - a.score; });
+    var best = found[0];
     if (!best){
       return {
         roman:"0", icon:"🌙",
@@ -465,7 +388,18 @@
         hits:[]
       };
     }
-    return Object.assign({}, best, {hits:hits});
+    return Object.assign({}, best.entry, {
+      hits:best.hits,
+      others:found.slice(1,4).map(function(f){ return f.entry.icon + " " + f.entry.title; }),
+      cases:sortCases(best.entry.cases || [], text)
+    });
+  }
+  function sortCases(cases, text){
+    var bare = text.replace(/\s/g, "");
+    return cases.map(function(c){
+      var hit = c.keys.some(function(k){ return text.indexOf(k) >= 0 || bare.indexOf(k) >= 0; });
+      return {label:c.label, text:c.text, hit:hit};
+    }).sort(function(a,b){ return b.hit - a.hit; });
   }
   function showResult(text, ms, persist){
     var clean = text.trim();
@@ -481,6 +415,14 @@
     b.textContent = r.badge;
     b.className = "res-badge" + (r.caution ? " caution" : "");
     $("resTrad").textContent = r.trad;
+    var cases = r.cases || [];
+    $("casesBlock").hidden = !cases.length;
+    $("resCases").innerHTML = cases.map(function(c){
+      return '<div class="case' + (c.hit ? ' hit' : '') + '"><b>' + esc(c.label) + (c.hit ? '<em>내 꿈과 가까워요</em>' : '') + '</b><p>' + esc(c.text) + '</p></div>';
+    }).join("");
+    var others = r.others || [];
+    $("othersBlock").hidden = !others.length;
+    $("resOthers").textContent = others.join(" · ");
     var ctxText = list.map(function(k){ return MOOD_CTX[k] || ""; }).filter(Boolean).join(" ");
     if (list.length >= 2){
       ctxText += " 이 마음들이 한꺼번에 겹치면서 꿈이 더 생생하고 길게 남았을 수 있습니다.";
@@ -496,6 +438,7 @@
 
     lastResult = {
       title: r.title, badge: r.badge, trad: r.trad,
+      near: (cases.length && cases[0].hit) ? cases[0].label + " — " + cases[0].text : "",
       one: oneLine,
       text: clean, moods: list.slice(),
       date: new Date().toLocaleDateString("ko-KR", {month:"numeric", day:"numeric"})
@@ -511,6 +454,7 @@
     if (!lastResult) return "";
     return "🌙 오늘의 꿈해몽 — " + lastResult.title + " (" + lastResult.badge + ")\n"
       + "• 전통 상징: " + lastResult.trad + "\n"
+      + (lastResult.near ? "• 상황 풀이: " + lastResult.near + "\n" : "")
       + "• 오늘 한 줄: " + lastResult.one + "\n"
       + "— 별들에게 물어봐";
   }
