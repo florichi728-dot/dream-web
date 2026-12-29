@@ -159,6 +159,8 @@
   .case em{font-style:normal;font-size:11px;color:var(--good);margin-left:6px;}
   .case p{font-size:13.5px;}
 
+  .more{display:block;text-align:center;margin-top:14px;color:var(--gold);font-size:13px;font-weight:700;text-decoration:none;}
+
   .one-line{
     margin-top:15px;padding:13px 14px;border-radius:14px;
     border:1px solid var(--gold-line);
@@ -263,6 +265,8 @@
           <b id="resOne">-</b>
         </div>
 
+        <a class="more" id="resMore" href="dream/">이 상징 자세히 보기 ›</a>
+
         <div class="res-actions">
           <button type="button" class="btn-sub" id="copyBtn">📋 결과 복사</button>
           <button type="button" class="btn-sub primary" id="shareBtn">✨ 공유하기</button>
@@ -275,6 +279,8 @@
     <label class="sec">✦ 최근 기록한 꿈</label>
     <div id="histList"><p class="hist-empty">아직 기록한 꿈이 없어요.</p></div>
   </section>
+
+  <a class="more" href="dream/">✦ 꿈 사전 전체 보기 ›</a>
 
   <footer>
     본 해몽은 전통 상징과 일상 심리를 가볍게 엮은 참고 콘텐츠예요.<br>
@@ -415,6 +421,8 @@
     b.textContent = r.badge;
     b.className = "res-badge" + (r.caution ? " caution" : "");
     $("resTrad").textContent = r.trad;
+    $("resMore").href = r.id ? "dream/" + r.id + "/" : "dream/";
+    $("resMore").textContent = r.id ? "이 상징 자세히 보기 ›" : "꿈 사전에서 찾아보기 ›";
     var cases = r.cases || [];
     $("casesBlock").hidden = !cases.length;
     $("resCases").innerHTML = cases.map(function(c){
