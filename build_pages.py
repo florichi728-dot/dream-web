@@ -35,6 +35,11 @@ def page(path, title, desc, body, up):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{BASE}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="별들에게 물어봐 · 오늘의 꿈해몽">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{up}page.css">
 </head>
 <body>
