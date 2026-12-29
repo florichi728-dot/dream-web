@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별들에게 물어봐 · 오늘의 꿈해몽</title>
+<meta name="description" content="꿈을 한 줄만 적으면 전통 상징과 요즘 내 마음을 더해 가볍고 다정하게 풀어 드리는 오늘의 꿈해몽입니다.">
+<link rel="canonical" href="https://florichi728-dot.github.io/dream-web/">
+<meta name="theme-color" content="#0d0e20">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://florichi728-dot.github.io/dream-web/">
+<meta property="og:title" content="별들에게 물어봐 · 오늘의 꿈해몽">
+<meta property="og:description" content="꿈을 한 줄만 적으면 전통 상징과 요즘 내 마음을 더해 가볍고 다정하게 풀어 드리는 오늘의 꿈해몽입니다.">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#0d0e20;
+    --bg-2:#171532;
+    --card:rgba(24,22,48,.78);
+    --card-solid:#171532;
+    --ink:#f4ede0;
+    --ink-2:#c7bed3;
+    --ink-3:#8f85a6;
+    --gold:#dfbc78;
+    --gold-soft:rgba(223,188,120,.16);
+    --gold-line:rgba(223,188,120,.34);
+    --lilac:#a993f5;
+    --good:#7ee2be;
+    --caution:#f4b07e;
+    --shadow:0 18px 46px -22px rgba(0,0,0,.85);
+    --r:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+  body{
+    min-height:100dvh;
+    position:relative;
+    overflow-x:hidden;
+    background:
+      radial-gradient(560px 340px at 85% -4%, rgba(169,147,245,.26), transparent 65%),
+      radial-gradient(500px 320px at 8% 12%, rgba(223,188,120,.18), transparent 65%),
+      radial-gradient(480px 380px at 50% 95%, rgba(88,101,180,.20), transparent 70%),
+      linear-gradient(180deg, #0b0c1b 0%, #14132b 52%, #0d0e20 100%);
+    padding:env(safe-area-inset-top) 16px calc(42px + env(safe-area-inset-bottom));
+  }
+  /* 미세한 별빛 레이어 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(1.4px 1.4px at 14% 18%, rgba(255,244,214,.8), transparent 60%),
+      radial-gradient(1px 1px at 32% 8%, rgba(255,255,255,.65), transparent 60%),
+      radial-gradient(1.6px 1.6px at 78% 15%, rgba(223,188,120,.85), transparent 60%),
+      radial-gradient(1.2px 1.2px at 88% 36%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1px 1px at 22% 48%, rgba(205,190,255,.7), transparent 60%),
+      radial-gradient(1.4px 1.4px at 66% 58%, rgba(255,244,214,.6), transparent 60%),
+      radial-gradient(1.1px 1.1px at 9% 76%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 82%, rgba(223,188,120,.65), transparent 60%),
+      radial-gradient(1px 1px at 45% 88%, rgba(205,190,255,.6), transparent 60%);
+    opacity:.75;
+    animation:twinkle 5.5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{0%{opacity:.52}100%{opacity:.92}}
+
+  .wrap{max-width:460px;margin:0 auto;padding-top:22px;position:relative;z-index:1;}
+  header{text-align:center;margin-bottom:20px;}
+  .crest{width:54px;height:54px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;
+    border:1px solid var(--gold-line);background:radial-gradient(circle at 35% 30%, rgba(223,188,120,.24), rgba(24,22,48,.6));
+    box-shadow:0 0 28px rgba(223,188,120,.22);}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+    border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold);
+    font-size:11.5px;font-weight:700;letter-spacing:1.2px;}
+  h1{margin:12px 0 8px;font-family:"Hahmlet","Nanum Myeongjo",Georgia,serif;font-size:26px;font-weight:600;
+    line-height:1.3;letter-spacing:-.5px;color:#fbf4e6;text-shadow:0 2px 18px rgba(223,188,120,.22);}
+  .sub{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55;}
+
+  .card{
+    background:var(--card);
+    backdrop-filter:blur(14px);
+    border:1px solid var(--gold-line);
+    border-radius:var(--r);
+    padding:18px;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+    position:relative;
+  }
+  label.sec{display:block;font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.3px;margin-bottom:8px;}
+  textarea{
+    width:100%;min-height:92px;resize:none;border:1px solid rgba(223,188,120,.26);border-radius:14px;
+    padding:13px 14px;font:inherit;font-size:14.5px;line-height:1.55;
+    background:rgba(10,11,26,.65);color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(223,188,120,.14);}
+  textarea::placeholder{color:var(--ink-3);}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;}
+  .chip{
+    border:1px solid rgba(223,188,120,.25);background:rgba(255,255,255,.04);color:var(--ink-2);
+    border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.16s;
+  }
+  .chip:active{transform:scale(.95);}
+  .chip.on{background:var(--gold-soft);color:var(--gold);border-color:var(--gold);}
+
+  .moods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px;}
+  .mood{
+    border:1px solid rgba(223,188,120,.22);background:rgba(255,255,255,.03);color:var(--ink-2);
+    border-radius:12px;padding:11px 8px;font-size:12.5px;font-weight:700;text-align:center;cursor:pointer;transition:.16s;
+  }
+  .mood.on{background:linear-gradient(135deg,rgba(169,147,245,.28),rgba(223,188,120,.18));color:#fff7e8;border-color:var(--gold);}
+
+  .cta{
+    width:100%;margin-top:15px;border:1px solid rgba(255,232,184,.55);border-radius:14px;padding:15px 16px;
+    background:linear-gradient(135deg,#e2be79 0%,#c7954a 100%);
+    color:#1c140a;font-size:15.5px;font-weight:800;letter-spacing:-.2px;
+    cursor:pointer;box-shadow:0 12px 26px -12px rgba(223,188,120,.65);transition:transform .12s;
+  }
+  .cta:active{transform:scale(.98);}
+
+  /* ── 꿈해몽 결과 패널 (몽환적인 야간 글래스) ── */
+  .tarot-outer{display:none;animation:reveal .45s cubic-bezier(.2,.8,.2,1);}
+  .tarot-outer.show{display:block;}
+  @keyframes reveal{
+    from{opacity:0;transform:translateY(14px) scale(.97)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  .tarot-card{
+    border:1px solid rgba(223,188,120,.38);
+    border-radius:24px;
+    background:linear-gradient(165deg,rgba(29,25,61,.88) 0%,rgba(18,16,38,.90) 60%,rgba(28,22,50,.88) 100%);
+    backdrop-filter:blur(16px);
+    box-shadow:0 0 38px rgba(169,147,245,.16), var(--shadow);
+    margin-bottom:14px;
+  }
+  .tarot-inner{
+    padding:20px 18px 18px;
+    position:relative;
+  }
+  .tarot-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1.6px;color:var(--gold);opacity:.9;margin-bottom:10px;}
+  .res-badge{font-size:11.5px;font-weight:800;color:var(--good);border:1px solid rgba(126,226,190,.42);background:rgba(126,226,190,.12);padding:3px 10px;border-radius:999px;letter-spacing:0;}
+  .res-badge.caution{color:var(--caution);border-color:rgba(244,176,126,.42);background:rgba(244,176,126,.12);}
+
+  .tarot-emblem{text-align:center;margin:6px 0 10px;}
+  .tarot-emblem span{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;
+    font-size:30px;border:1px solid var(--gold-line);background:radial-gradient(circle,rgba(223,188,120,.20),rgba(169,147,245,.08));
+    box-shadow:0 0 24px rgba(223,188,120,.18);}
+
+  .res-title{margin:0;text-align:center;font-family:"Hahmlet","Nanum Myeongjo",Georgia,serif;font-size:21px;font-weight:600;line-height:1.35;color:#fff7e6;}
+  .res-kw{margin-top:5px;text-align:center;font-size:12px;color:var(--ink-3);}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent);margin:14px 0;}
+
+  .block{margin-top:12px;}
+  .block h3{margin:0 0 5px;font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.4px;}
+  .block p{margin:0;font-size:14.2px;line-height:1.68;color:var(--ink);}
+
+  .one-line{
+    margin-top:15px;padding:13px 14px;border-radius:14px;
+    border:1px solid var(--gold-line);
+    background:linear-gradient(135deg,rgba(169,147,245,.20),rgba(223,188,120,.13));
+  }
+  .one-line small{display:block;font-size:11px;color:var(--gold);letter-spacing:.5px;margin-bottom:4px;}
+  .one-line b{font-size:14.5px;line-height:1.55;color:#fff8ea;font-weight:600;}
+
+  .res-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px;}
+  .btn-sub{
+    border:1px solid var(--gold-line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:12px;
+    padding:11px 10px;font-size:13.5px;font-weight:700;cursor:pointer;
+  }
+  .btn-sub.primary{background:linear-gradient(135deg,#e2be79,#c7954a);border-color:transparent;color:#1c140a;}
+
+  .hist-item{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:11px 0;border-bottom:1px solid rgba(223,188,120,.14);cursor:pointer;
+  }
+  .hist-item:last-child{border-bottom:0;padding-bottom:0;}
+  .hist-item b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px;}
+  .hist-item small{font-size:12px;color:var(--ink-3);}
+  .hist-empty{font-size:13px;color:var(--ink-3);margin:4px 0 0;}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    background:#f4ede0;color:#1a1529;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  }
+  .toast.on{opacity:1;}
+  footer{text-align:center;font-size:11.5px;color:var(--ink-3);margin-top:18px;line-height:1.55;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="crest" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <path d="M16.5 14.5A6.5 6.5 0 0 1 9.5 4.2a7 7 0 1 0 7 10.3Z" stroke="#dfbc78" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M18 4l.6 1.8L20.4 6.4l-1.8.6L18 8.8l-.6-1.8-1.8-.6 1.8-.6L18 4Z" fill="#dfbc78"/>
+      </svg>
+    </div>
+    <span class="eyebrow">✦ 별들에게 물어봐 ✦</span>
+    <h1>어젯밤 스쳐 간 꿈,<br>조용히 풀어 드려요</h1>
+    <p class="sub">전통 상징에 요즘 내 마음을 더해,<br>가볍고 다정하게 풀어 드려요.</p>
+  </header>
+
+  <section class="card">
+    <label class="sec" for="dreamInput">✦ 기억나는 장면을 편하게 적어 주세요</label>
+    <textarea id="dreamInput" placeholder="예: 친구들하고 놀러 갔는데 체크아웃 시간을 놓쳐서 돌아왔더니 이미 다들 날 두고 떠났어요."></textarea>
+
+    <div style="margin-top:16px;">
+      <label class="sec">✦ 요즘 마음에 걸리는 고민은? <span style="font-weight:400;opacity:.75;">(여러 개 선택 가능)</span></label>
+      <div class="moods" id="moods">
+        <button type="button" class="mood on" data-mood="busy">⏳ 마감·일정이 몰려 있어</button>
+        <button type="button" class="mood" data-mood="people">💬 말 한마디가 계속 걸려</button>
+        <button type="button" class="mood" data-mood="money">💸 통장·돈 계산이 걱정돼</button>
+        <button type="button" class="mood" data-mood="change">🧭 이직·진로를 고민 중이야</button>
+        <button type="button" class="mood" data-mood="family">🏠 가족 건강·집안일이 걸려</button>
+        <button type="button" class="mood" data-mood="fomo">⏰ 남들보다 늦는 것 같아</button>
+        <button type="button" class="mood" data-mood="tired">😮‍💨 아무것도 하기 싫어</button>
+        <button type="button" class="mood" data-mood="vague">🌫️ 딱히 이유 없이 불안해</button>
+      </div>
+    </div>
+
+    <button type="button" class="cta" id="analyzeBtn">✦ 꿈 해석 보기</button>
+  </section>
+
+  <section class="tarot-outer" id="resultCard" aria-live="polite">
+    <div class="tarot-card">
+      <div class="tarot-inner">
+        <div class="tarot-top">
+          <span id="resArcana">✦ DREAM READING ✦</span>
+          <span class="res-badge" id="resBadge">길몽</span>
+        </div>
+
+        <div class="tarot-emblem"><span id="resIcon">🌙</span></div>
+        <h2 class="res-title" id="resTitle">-</h2>
+        <div class="res-kw" id="resKw">-</div>
+
+        <div class="divider"></div>
+
+        <div class="block">
+          <h3>전통 상징</h3>
+          <p id="resTrad">-</p>
+        </div>
+        <div class="block">
+          <h3>요즘 내 마음으로 읽으면</h3>
+          <p id="resCtx">-</p>
+        </div>
+
+        <div class="one-line">
+          <small>✦ 오늘 가져갈 한 줄</small>
+          <b id="resOne">-</b>
+        </div>
+
+        <div class="res-actions">
+          <button type="button" class="btn-sub" id="copyBtn">📋 결과 복사</button>
+          <button type="button" class="btn-sub primary" id="shareBtn">✨ 공유하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <label class="sec">✦ 최근 기록한 꿈</label>
+    <div id="histList"><p class="hist-empty">아직 기록한 꿈이 없어요.</p></div>
+  </section>
+
+  <footer>
+    본 해몽은 전통 상징과 일상 심리를 가볍게 엮은 참고 콘텐츠예요.<br>
+    기록은 내 기기에만 저장돼요.
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사했어요!</div>
+
+<script>
+(function(){
+  var DB = [
+    {
+      id:"late", roman:"I", icon:"⌛",
+      keys:["지각","늦","놓치","놓쳤","체크아웃","두고","떠났","떠나","버려","혼자","버스","기차","비행기"],
+      title:"시간에 늦어 혼자 남는 꿈",
+      badge:"심리·전환", caution:true,
+      trad:"출발이나 마감 시간을 놓쳐 혼자 남는 꿈은 실제로 버려진다는 예언이 아니라, 책임감이 큰 일을 앞두고 긴장이 최고조에 올랐을 때 나타나는 신호로 봅니다.",
+      one:{
+        busy:"지금 놓치면 안 되는 마감이 머릿속에 너무 많아요. 오늘은 한 가지만 먼저 끝내도 충분해요.",
+        people:"주변 속도에 맞추려 애쓰고 있어요. 잠깐 늦어도 정말 나를 두고 가는 사람은 없어요.",
+        change:"바꾸고 싶은 방향은 보이는데 출발 타이밍을 재고 있는 시기예요."
+      }
+    },
+    {
+      id:"tooth", roman:"II", icon:"🦷",
+      keys:["이빨","치아","앞니","어금니","빠졌","빠지","흔들"],
+      title:"이빨이 흔들리거나 빠지는 꿈",
+      badge:"변화 신호", caution:true,
+      trad:"전통적으로는 주변 환경의 변화나 오래된 걱정·책임에서 벗어나는 상징으로 읽습니다. 무조건 흉몽으로 단정할 필요는 없습니다.",
+      one:{
+        busy:"계속 신경 쓰이던 일 하나를 정리하고 새 판으로 넘어갈 타이밍이에요.",
+        people:"관계에서 솔직하게 말하지 못하고 꾹 참았던 피로가 꿈으로 나온 거예요.",
+        change:"익숙한 습관이나 역할을 내려놓기 전, 마음이 먼저 반응한 거예요."
+      }
+    },
+    {
+      id:"pig", roman:"III", icon:"🐖",
+      keys:["돼지","돈","복권","황금","금"],
+      title:"돼지·재물 꿈",
+      badge:"길몽", caution:false,
+      trad:"예로부터 돼지는 재물과 풍요의 대표 상징입니다. 품에 안기거나 집 안으로 들어오면 기대하지 않던 기회나 성과가 따르는 꿈으로 봅니다.",
+      one:{
+        busy:"지금 공들이고 있는 일의 결실이 가까워졌어요. 작은 기회도 지나치지 마세요.",
+        people:"도움을 주는 귀인이나 반가운 제안이 주변 사람 쪽에서 들어올 수 있어요.",
+        change:"새로 시도하려는 쪽에 에너지가 잘 붙는 흐름이에요. 작게라도 먼저 시작해 보세요."
+      }
+    },
+    {
+      id:"water", roman:"IV", icon:"🌊",
+      keys:["물","바다","강","홍수","비","수영","파도","폭포"],
+      title:"물·바다·홍수 꿈",
+      badge:"감정·재물", caution:false,
+      trad:"맑고 잔잔한 물은 순조로운 흐름과 재물운을, 넘치거나 거센 물은 감정이 크게 출렁이는 시기를 뜻합니다.",
+      one:{
+        busy:"머릿속에 쌓인 정보와 감정을 한 번 비워 내야 다음 집중력이 살아나요.",
+        people:"상대방 말에 마음이 크게 흔들렸던 일이 정리되는 과정이에요.",
+        change:"흐름이 이미 바뀌고 있어요. 억지로 버티기보다 물결 타듯 유연하게 움직여 보세요."
+      }
+    },
+    {
+      id:"chase", roman:"V", icon:"🕯️",
+      keys:["쫓기","도망","달아","괴물","귀신","범인","칼","누군가"],
+      title:"누군가에게 쫓기는 꿈",
+      badge:"압박 해소", caution:true,
+      trad:"쫓기는 꿈은 피하고 싶은 문제나 미뤄 둔 결정이 마음 한편에 남아 있음을 비춥니다. 끝내 잡히지 않거나 숨었다면 곧 긴장이 풀린다고 봅니다.",
+      one:{
+        busy:"미뤄 둔 '작고 귀찮은 일' 하나가 계속 마음을 쫓고 있어요. 10분만 투자해 털어 보세요.",
+        people:"부담스러운 부탁이나 눈치 보는 상황이 쌓여 있어요. 한 번은 선을 그어도 괜찮아요.",
+        change:"결정하지 못한 상태로 오래 끌던 일에 이제 답을 낼 때가 왔어요."
+      }
+    },
+    {
+      id:"ancestor", roman:"VI", icon:"✨",
+      keys:["돌아가신","할머니","할아버지","엄마","아빠","조상","고인"],
+      title:"돌아가신 분이 나오는 꿈",
+      badge:"안부·길몽", caution:false,
+      trad:"표정이 밝고 편안했다면 든든한 응원과 좋은 소식을 뜻하는 길몽으로 봅니다. 무언가를 건네받았다면 뜻밖의 도움이 따르는 상징입니다.",
+      one:{
+        busy:"혼자 애쓰고 있지만 잘 가고 있다는 마음속 위로가 먼저 찾아온 거예요.",
+        people:"오래된 인연이나 가족에게 안부 한 줄 건네기 딱 좋은 날이에요.",
+        change:"흔들릴 때마다 기준을 잡아 주는 내 안의 단단한 기억이 작동한 거예요."
+      }
+    },
+    {
+      id:"fall", roman:"VII", icon:"🪽",
+      keys:["떨어지","추락","절벽","높은","하늘","날아","비행"],
+      title:"떨어지거나 하늘을 나는 꿈",
+      badge:"컨디션·도약", caution:false,
+      trad:"높은 곳에서 떨어지는 꿈은 긴장이 풀릴 때 자주 꾸고, 하늘을 자유롭게 나는 꿈은 자신감과 성취욕이 오르는 길몽으로 봅니다.",
+      one:{
+        busy:"몸의 피로가 꽤 쌓였어요. 오늘은 할 일 목록을 반으로 줄여 보세요.",
+        people:"남의 시선에서 벗어나 내 방식대로 가고 싶은 마음이 커진 시기예요.",
+        change:"막혀 있던 시야가 넓어지는 중이에요. 과감한 아이디어 하나를 적어 두세요."
+      }
+    },
+    {
+      id:"exam", roman:"VIII", icon:"📜",
+      keys:["시험","학교","공부","발표","면접","학생회","회사","출근"],
+      title:"시험·학교·발표 꿈",
+      badge:"평가 압박", caution:true,
+      trad:"시험이나 발표가 나오는 꿈은 스스로에게 높은 기준을 적용하며 결과를 신경 쓰고 있다는 신호입니다.",
+      one:{
+        busy:"완벽하게 끝내려는 욕심 때문에 피로가 커졌어요. 오늘은 80점짜리로도 통과예요.",
+        people:"잘 해내고 싶은 마음, 인정받고 싶은 마음이 그대로 반영된 꿈이에요.",
+        change:"지금 준비하는 일들이 조만간 실제 결과로 확인되는 구간에 들어섰어요."
+      }
+    }
+  ];
+
+  var MOOD_ONE_FALLBACK = {
+    money:"돈에 대한 걱정은 숫자를 다 해결해야 끝나는 게 아니에요. 오늘은 통장 대신 내 마음의 숨을 먼저 고르세요.",
+    family:"가족 일은 내 힘으로 다 챙길 수 없어서 더 오래 남아요. 오늘은 내가 해 줄 수 있는 선까지만 해도 충분해요.",
+    fomo:"남의 속도랑 비교하는 순간 내 걸음도 급해져요. 지금도 충분히 잘 가고 있어요.",
+    tired:"꿈이 나쁜 신호를 보낸 게 아니라, 그냥 지금 많이 지쳤다는 뜻이에요. 오늘은 할 일 하나만 덜어 내고 쉬어도 괜찮아요.",
+    vague:"이유가 안 잡혀도 마음은 먼저 신호를 보내요. 억지로 해석하려 애쓰지 말고 오늘은 몸을 편하게 해 주세요."
+  };
+  var MOOD_CTX = {
+    busy:"할 일이 계속 밀리면서 '하나라도 놓치면 어쩌지' 하는 긴장이 꿈의 장면을 빌려 올라왔을 가능성이 큽니다.",
+    people:"주변 사람들과의 대화나 반응, 기대치에 은근히 신경을 쓰고 있던 마음이 꿈속 사건으로 비친 쪽에 가깝습니다.",
+    money:"수입이나 지출, 앞으로의 계획에 대한 현실적인 걱정이 밤사이 긴장으로 남아 장면에 섞여 든 듯합니다.",
+    change:"무엇을 고르고 어느 쪽으로 움직일지 고민하면서 '내 선택이 맞을까' 스스로 점검하는 시기에 이런 꿈이 자주 찾아옵니다.",
+    family:"가족이나 가까운 사람에게 마음이 쓰이면서, 말로 다 못 꺼낸 걱정이 꿈속에서 대신 모습을 드러낸 흐름입니다.",
+    fomo:"주변보다 뒤처질까 봐 생기는 조급함이 '놓침·지각·혼자 남음' 같은 감정과 맞물려 크게 느껴졌을 수 있습니다.",
+    tired:"몸과 마음이 이미 꽤 지쳐서 '잠깐만 멈추고 쉬고 싶다'는 신호가 꿈을 통해 먼저 나온 쪽에 가깝습니다.",
+    vague:"딱 꼬집어 말하긴 어렵지만 요즘 쌓여 있는 잔걱정과 찜찜함이 수면 중에 조용히 정리되고 있는 중입니다."
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var input = $("dreamInput"), moods = $("moods");
+  var selectedMoods = ["busy"], lastResult = null;
+  var STORE = "dream_web_hist_v1";
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    setTimeout(function(){ t.classList.remove("on"); }, 1800);
+  }
+  function loadHist(){
+    try { return JSON.parse(localStorage.getItem(STORE) || "[]"); } catch(e){ return []; }
+  }
+  function saveHist(arr){
+    try { localStorage.setItem(STORE, JSON.stringify(arr.slice(0, 8))); } catch(e){}
+  }
+  function esc(s){
+    return String(s||"").replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function renderHist(){
+    var arr = loadHist();
+    var box = $("histList");
+    if (!arr.length){
+      box.innerHTML = '<p class="hist-empty">아직 기록한 꿈이 없어요.</p>';
+      return;
+    }
+    box.innerHTML = "";
+    arr.forEach(function(it){
+      var row = document.createElement("div");
+      row.className = "hist-item";
+      row.innerHTML = '<div><b>' + esc(it.title) + '</b><small>' + esc(it.text.slice(0, 24)) + (it.text.length>24?"…":"") + ' · ' + esc(it.date) + '</small></div><span style="font-size:12px;color:#dfbc78;">다시보기 ›</span>';
+      row.addEventListener("click", function(){
+        input.value = it.text;
+        selectedMoods = Array.isArray(it.moods) ? it.moods.slice() : (it.mood ? [it.mood] : ["busy"]);
+        markMood();
+        showResult(it.text, selectedMoods, false);
+      });
+      box.appendChild(row);
+    });
+  }
+  function markMood(){
+    moods.querySelectorAll(".mood").forEach(function(b){
+      b.classList.toggle("on", selectedMoods.indexOf(b.dataset.mood) >= 0);
+    });
+  }
+  function matchDream(text){
+    var best = null, bestScore = 0, hits = [];
+    DB.forEach(function(entry){
+      var s = 0, h = [];
+      entry.keys.forEach(function(k){
+        if (text.indexOf(k) >= 0){ s++; h.push(k); }
+      });
+      if (s > bestScore){ bestScore = s; best = entry; hits = h; }
+    });
+    if (!best){
+      return {
+        roman:"0", icon:"🌙",
+        title:"마음속 장면이 겹친 꿈",
+        badge:"일상 정리", caution:false,
+        trad:"특정 상징 하나보다 여러 기분과 기억이 섞인 꿈은 뇌가 하루 동안 쌓인 생각과 피로를 정리하며 만든 장면으로 읽습니다.",
+        one:{
+          busy:"오늘은 꼭 해야 할 일 2개만 남기고 머릿속을 조금 비워 보세요.",
+          people:"스쳐 간 대화 중 아직 마음에 남은 문장 하나를 가볍게 떠올려 보세요.",
+          change:"정답을 급하게 정하기보다 요즘 내가 자주 떠오르는 쪽을 믿어 보세요."
+        },
+        hits:[]
+      };
+    }
+    return Object.assign({}, best, {hits:hits});
+  }
+  function showResult(text, ms, persist){
+    var clean = text.trim();
+    if (!clean){ toast("꿈 내용을 한 줄만 적어 주세요!"); input.focus(); return; }
+    var list = (Array.isArray(ms) && ms.length) ? ms : ["vague"];
+    var primary = list[0];
+    var r = matchDream(clean);
+    $("resArcana").textContent = "✦ 오늘의 꿈해몽 ✦";
+    $("resIcon").textContent = r.icon;
+    $("resTitle").textContent = r.title;
+    $("resKw").textContent = r.hits.length ? "감지된 키워드 · " + r.hits.slice(0,4).join(", ") : "일상 상징 해석";
+    var b = $("resBadge");
+    b.textContent = r.badge;
+    b.className = "res-badge" + (r.caution ? " caution" : "");
+    $("resTrad").textContent = r.trad;
+    var ctxText = list.map(function(k){ return MOOD_CTX[k] || ""; }).filter(Boolean).join(" ");
+    if (list.length >= 2){
+      ctxText += " 이 마음들이 한꺼번에 겹치면서 꿈이 더 생생하고 길게 남았을 수 있습니다.";
+    }
+    $("resCtx").textContent = ctxText || MOOD_CTX.vague;
+    var oneLine = (r.one && r.one[primary]) || MOOD_ONE_FALLBACK[primary] || r.one.busy;
+    $("resOne").textContent = oneLine;
+    var rc = $("resultCard");
+    rc.classList.remove("show");
+    void rc.offsetWidth;
+    rc.classList.add("show");
+    rc.scrollIntoView({behavior:"smooth", block:"nearest"});
+
+    lastResult = {
+      title: r.title, badge: r.badge, trad: r.trad,
+      one: oneLine,
+      text: clean, moods: list.slice(),
+      date: new Date().toLocaleDateString("ko-KR", {month:"numeric", day:"numeric"})
+    };
+    if (persist){
+      var arr = loadHist().filter(function(x){ return x.text !== clean; });
+      arr.unshift(lastResult);
+      saveHist(arr);
+      renderHist();
+    }
+  }
+  function shareText(){
+    if (!lastResult) return "";
+    return "🌙 오늘의 꿈해몽 — " + lastResult.title + " (" + lastResult.badge + ")\n"
+      + "• 전통 상징: " + lastResult.trad + "\n"
+      + "• 오늘 한 줄: " + lastResult.one + "\n"
+      + "— 별들에게 물어봐";
+  }
+
+  moods.querySelectorAll(".mood").forEach(function(b){
+    b.addEventListener("click", function(){
+      var key = b.dataset.mood;
+      var idx = selectedMoods.indexOf(key);
+      if (idx >= 0) selectedMoods.splice(idx, 1);
+      else selectedMoods.push(key);
+      markMood();
+      if (input.value.trim()) showResult(input.value, selectedMoods, false);
+    });
+  });
+  $("analyzeBtn").addEventListener("click", function(){ showResult(input.value, selectedMoods, true); });
+  $("copyBtn").addEventListener("click", function(){
+    var txt = shareText();
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("해석을 복사했어요!"); }).catch(function(){ toast("길게 눌러 복사해 주세요"); });
+    } else {
+      toast("길게 눌러 복사해 주세요");
+    }
+  });
+  $("shareBtn").addEventListener("click", function(){
+    var txt = shareText();
+    if (!txt) return;
+    if (navigator.share){
+      navigator.share({title:"오늘의 꿈 카드", text:txt}).catch(function(){});
+    } else if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("공유 문구를 복사했어요!"); });
+    } else {
+      toast("카드를 복사해 공유해 보세요!");
+    }
+  });
+
+  renderHist();
+})();
+</script>
+</body>
+</html>
