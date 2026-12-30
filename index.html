@@ -7,6 +7,7 @@
 <meta name="description" content="꿈을 한 줄만 적으면 전통 상징과 요즘 내 마음을 더해 가볍고 다정하게 풀어 드리는 오늘의 꿈해몽입니다.">
 <link rel="canonical" href="https://florichi728-dot.github.io/dream-web/">
 <meta name="theme-color" content="#0d0e20">
+<!-- 검색 소유확인 태그 자리: 구글 google-site-verification, 네이버 naver-site-verification 메타 태그를 이 아래에 붙여 넣기 -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://florichi728-dot.github.io/dream-web/">
@@ -406,10 +407,11 @@
   }
   function sortCases(cases, text){
     var bare = text.replace(/\s/g, "");
-    return cases.map(function(c){
-      var hit = c.keys.some(function(k){ return text.indexOf(k) >= 0 || bare.indexOf(k) >= 0; });
-      return {label:c.label, text:c.text, hit:hit};
-    }).sort(function(a,b){ return b.hit - a.hit; });
+    return cases.map(function(c, n){
+      var len = 0;
+      c.keys.forEach(function(k){ if ((text.indexOf(k) >= 0 || bare.indexOf(k) >= 0) && k.length > len) len = k.length; });
+      return {label:c.label, text:c.text, hit:len > 0, len:len, n:n};
+    }).sort(function(a,b){ return b.len - a.len || a.n - b.n; });
   }
   function showResult(text, ms, persist){
     var clean = text.trim();
@@ -425,11 +427,11 @@
     b.textContent = r.badge;
     b.className = "res-badge" + (r.caution ? " caution" : "");
     $("resTrad").textContent = r.trad;
-    $("resMore").href = r.id ? "dream/" + r.id + "/" : "dream/";
-    $("resMore").textContent = r.id ? "이 상징 자세히 보기 ›" : "꿈 사전에서 찾아보기 ›";
     var cases = r.cases || [];
+    $("resMore").href = r.id ? "dream/" + r.id + "/" : "dream/";
+    $("resMore").textContent = r.id ? (cases.length > 3 ? "상황별 풀이 " + cases.length + "가지 모두 보기 ›" : "이 상징 자세히 보기 ›") : "꿈 사전에서 찾아보기 ›";
     $("casesBlock").hidden = !cases.length;
-    $("resCases").innerHTML = cases.map(function(c){
+    $("resCases").innerHTML = cases.slice(0,3).map(function(c){
       return '<div class="case' + (c.hit ? ' hit' : '') + '"><b>' + esc(c.label) + (c.hit ? '<em>내 꿈과 가까워요</em>' : '') + '</b><p>' + esc(c.text) + '</p></div>';
     }).join("");
     var others = r.others || [];

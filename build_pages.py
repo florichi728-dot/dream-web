@@ -11,7 +11,7 @@ CATS = [
     ("자연", "water fire flower fruit mountain tree sun moon star rainbow snow earthquake wind thunder"),
     ("사람·몸", "tooth ancestor blood death baby ex celebrity hair family police military thief ghost"),
     ("장소·이동", "house car bridge stairs elevator door-key school workplace hospital market_shop train_subway bus boat airplane bicycle travel moving_home"),
-    ("물건·음식", "poop mirror shoes clothes bag ring makeup food_meal rice rice_cake meat alcohol vegetables gold_jewelry wallet mobile_phone computer book letter_gift"),
+    ("물건·음식", "money poop mirror shoes clothes bag ring makeup food_meal rice rice_cake meat alcohol vegetables gold_jewelry wallet mobile_phone computer book letter_gift"),
     ("일·감정", "late chase fall fly exam wedding lost bath_shower fight crying laughter singing_dancing sports grave_funeral kiss_date"),
 ]
 ids = [i for _, s in CATS for i in s.split()]
@@ -58,16 +58,18 @@ for e in D:
     cat, mates = CAT[e["id"]]
     k = mates.index(e["id"])
     near = [BY[mates[(k + n) % len(mates)]] for n in range(1, 7)]
-    cases = "".join(f'<section class="card"><h2>{esc(c["label"])}</h2><p>{esc(c["text"])}</p></section>' for c in e["cases"])
+    cases = "".join(f'<section class="card" id="s{n}"><h2>{esc(c["label"])}</h2><p>{esc(c["text"])}</p></section>' for n, c in enumerate(e["cases"], 1))
+    toc = "".join(f'<a href="#s{n}">{esc(c["label"])}</a>' for n, c in enumerate(e["cases"], 1)) if len(e["cases"]) > 3 else ""
     ones = "".join(f'<dt>{n}</dt><dd>{esc(e["one"][m])}</dd>' for m, n in (("busy", "마감·일정이 몰려 있다면"), ("people", "사람 관계가 걸린다면"), ("change", "진로를 고민 중이라면")))
     links = "".join(f'<a href="../{x["id"]}/">{x["icon"]} {esc(x["title"])}</a>' for x in near)
     body = f'''<header><div class="icon" aria-hidden="true">{e["icon"]}</div><h1>{esc(e["title"])} 해몽</h1><span class="badge">{esc(e["badge"])}</span></header>
 <section class="card"><h2>전통 상징</h2><p>{esc(e["trad"])}</p></section>
+<nav class="toc">{toc}</nav>
 {cases}
 <section class="card"><h2>요즘 고민별 한 줄</h2><dl>{ones}</dl></section>
 <a class="cta" href="../../">✦ 내 꿈 직접 풀어 보기</a>
 <section class="links"><h2>{esc(cat)} 꿈 더 보기</h2>{links}<a href="../">전체 꿈 사전 ›</a></section>'''
-    desc = f'{e["title"]} 해몽. {", ".join(c["label"] for c in e["cases"])} 상황별 풀이를 확인해 보세요.'
+    desc = f'{e["title"]} 해몽. {", ".join(c["label"] for c in e["cases"][:3] + e["cases"][3:8])} 상황별 풀이를 확인해 보세요.'
     page(f'dream/{e["id"]}/', f'{e["title"]} 해몽', desc, body, "../../")
 
 body = f'<header><h1>꿈 사전</h1><p>꿈에 나온 상징 {len(D)}가지를 찾아보세요.</p></header>'
